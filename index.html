@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltGear — Modern Electronic Gadgets</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Volt<span>Gear</span></a>
+
+      <nav class="nav-links">
+        <a href="#featured">Featured</a>
+        <a href="#catalog">Gadgets</a>
+        <a href="#about">Why VoltGear</a>
+        <a href="#newsletter">Updates</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cartBtn" class="cart-btn" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="featured">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">Next-Gen Consumer Tech</p>
+        <h1>Smart electronic gadgets built for everyday speed.</h1>
+        <p class="hero-desc">
+          Explore curated wireless audio, wearables, smart home gear, and portable power
+          designed with clean industrial aesthetics and reliable battery life.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary">Shop Gadgets</a>
+          <a href="#about" class="btn btn-secondary">Explore Specs</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24h+</strong><span>Battery average</span></div>
+          <div><strong>2-Year</strong><span>Warranty included</span></div>
+          <div><strong>Free</strong><span>Express shipping</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-badge">Trending Pick</div>
+        <div class="hero-card-visual" aria-hidden="true">🎧</div>
+        <h3>Aura Pro ANC Headphones</h3>
+        <p>Adaptive noise cancellation, 45-hour battery, spatial audio &amp; USB-C fast charge.</p>
+        <div class="hero-card-footer">
+          <span class="price">$249</span>
+          <button class="btn btn-primary btn-sm" data-add-id="1">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h2>Featured Gadgets</h2>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search gadgets (e.g. watch, charger)..."
+            aria-label="Search gadgets"
+          />
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter gadgets by category">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="audio">Audio</button>
+        <button class="filter-btn" data-category="wearables">Wearables</button>
+        <button class="filter-btn" data-category="power">Power</button>
+        <button class="filter-btn" data-category="smart-home">Smart Home</button>
+      </div>
+
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Why VoltGear Section -->
+  <section class="features" id="about">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="eyebrow">Built to Last</p>
+        <h2>Why shop with VoltGear?</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast USB-C Standard</h3>
+          <p>Every gadget in our lineup supports universal fast charging with smart thermal protection.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>2-Year Protection</h3>
+          <p>Hassle-free replacement coverage on hardware defects, batteries, and wireless modules.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3>Carbon-Neutral Delivery</h3>
+          <p>Plastic-free protective packaging shipped out within 24 hours of placing your order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter" id="newsletter">
+    <div class="container newsletter-box">
+      <div>
+        <h2>Get early access to new drops</h2>
+        <p>Subscribe for launch alerts, firmware tips, and subscriber-only discounts.</p>
+      </div>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" class="newsletter-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="logo">Volt<span>Gear</span></div>
+      <p>&copy; 2026 VoltGear Electronics. Demo store built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer hidden" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button id="checkoutBtn" class="btn btn-primary btn-full">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="modalOverlay" class="overlay hidden"></div>
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button id="closeModalBtn" class="icon-btn modal-close" aria-label="Close details">&times;</button>
+    <div class="modal-body">
+      <div id="modalIcon" class="modal-visual"></div>
+      <div class="modal-info">
+        <p id="modalCategory" class="eyebrow"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" class="modal-desc"></p>
+        <ul id="modalSpecs" class="modal-specs"></ul>
+        <div class="modal-footer">
+          <span id="modalPrice" class="price"></span>
+          <button id="modalAddBtn" class="btn btn-primary">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
